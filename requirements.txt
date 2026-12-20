@@ -1,0 +1,13 @@
+# Modeling and evaluation
+numpy
+scipy
+pandas
+openpyxl
+scikit-learn
+scikit-optimize
+mrmr-selection
+threadpoolctl
+
+# Image processing and radiomics
+SimpleITK
+pyradiomics
