@@ -1,4 +1,4 @@
-"""保留本次初始代码中的三变量临床参照模型和固定 RF 参数。"""
+"""四变量临床参照模型，使用固定的随机森林参数。"""
 
 from pathlib import Path
 import sys
@@ -12,7 +12,7 @@ from mvi_cv.data import clinical
 from mvi_cv.selection import SEED, splits
 from mvi_cv.evaluation import probability, save_split, save_test_summary, youden, write_json
 
-COLUMNS = ["tumor_size", "s4", "differentiation"]
+COLUMNS = ["tumor_size", "s4", "differentiation", "nonsmooth_margin"]
 
 
 def transform(table, mean, scale):
