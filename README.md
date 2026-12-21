@@ -4,6 +4,8 @@ Code for *Stability-Driven Radiomics Predicts Microvascular Invasion in Hepatoce
 
 **Software author** — Huiqin Wu
 
+**Use [version 1.1](https://github.com/HuiqinWu/Stability-Driven-Radiomics/releases/tag/v1.1) for the four-predictor clinical–radiological model described in the manuscript.** The [Zenodo archive](https://doi.org/10.5281/zenodo.25489464) contains the same source code. Version 1.0 omitted nonsmooth tumor margin from this model.
+
 This repository contains Python scripts for image augmentation, volume-of-interest (VOI) perturbation, radiomics feature extraction, feature selection, random forest training and external evaluation. The modeling scripts operate on feature tables. The image processing scripts operate on NIfTI files.
 
 ## Choose an analysis
@@ -45,7 +47,9 @@ For radiomics modeling, supply the following paths relative to `--data-root`. Ph
 | `clinic_ZS.xlsx` | External cohort with `patient` and binary `MVI` columns |
 | `features/Zhongshan/<phase>/fill_mask.csv` | External features for evaluation |
 
-Use globally unique patient identifiers. Each feature table must have an `ID` column and numeric feature columns. Perturbation and augmentation experiments read additional tables from the development cohort. See `VARIANTS` and `AUG` in [data.py](MVI_CV/mvi_cv/data.py) for filename conventions. The clinical scripts read their spreadsheets from `MVI_CV/clinic/` and define their covariates in `COLUMNS`.
+Use globally unique patient identifiers. Each feature table must have an `ID` column and numeric feature columns. Perturbation and augmentation experiments read additional tables from the development cohort. See `VARIANTS` and `AUG` in [data.py](MVI_CV/mvi_cv/data.py) for filename conventions.
+
+For the clinical–radiological model, place `clinic_HN.xlsx` and `clinic_ZS.xlsx` in `MVI_CV/clinic/`. Both files must include `patient`, `MVI`, `tumor_size`, `s4` (cirrhosis), `differentiation`, and `nonsmooth_margin`. Run `python MVI_CV/clinic/metrics_model.py` from the repository root.
 
 ## Run a model
 
@@ -64,4 +68,4 @@ Each run writes fold-specific selections, fitted parameters and performance metr
 
 ## Citation
 
-Wu, Huiqin. *Stability-Driven Radiomics* (version 1.0) [Software]. [GitHub repository](https://github.com/HuiqinWu/Stability-Driven-Radiomics).
+Wu, Huiqin (2026). *Stability-Driven Radiomics* (version 1.1) [Software]. Zenodo. [10.5281/zenodo.25489464](https://doi.org/10.5281/zenodo.25489464).
